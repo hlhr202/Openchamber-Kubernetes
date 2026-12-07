@@ -24,30 +24,24 @@ import { createKubectlWatchAdapter } from '../adapters/kubectl-watch.ts';
 import { createHelmRepositoryReader } from '../queries/helm-repositories.ts';
 import { createHelmVersionReader } from '../queries/helm-version-reader.ts';
 import { createHelmVersionCliRunner } from '../adapters/helm-version-cli.ts';
-import { createHelmRefreshOperations } from '../operations/helm-refresh.ts';
+import {
+  createHelmRefreshOperations, createHelmInspectOperations, createHelmValuesOperations,
+  createHelmDependenciesOperations, createHelmLintOperations, createHelmTemplateOperations,
+  createHelmDryRunOperations, createHelmPackageOperations, createHelmDepUpOperations,
+  createHelmCreateOperations, createHelmFetchOperations, createHelmConvertOperations,
+} from '../operations/helm-ops.ts';
 import { createHelmRepoRefreshRunner } from '../adapters/helm-repo-refresh-cli.ts';
-import { createHelmInspectOperations } from '../operations/helm-inspect.ts';
 import { createHelmInspectRunner } from '../adapters/helm-inspect-cli.ts';
-import { createHelmValuesOperations } from '../operations/helm-values.ts';
 import { createHelmValuesRunner } from '../adapters/helm-values-cli.ts';
-import { createHelmDependenciesOperations } from '../operations/helm-dependencies.ts';
 import { createHelmDependenciesRunner } from '../adapters/helm-dependencies-cli.ts';
-import { createHelmLintOperations } from '../operations/helm-lint.ts';
 import { createHelmLintRunner } from '../adapters/helm-lint-cli.ts';
-import { createHelmTemplateOperations } from '../operations/helm-template.ts';
 import { createHelmTemplateRunner } from '../adapters/helm-template-cli.ts';
-import { createHelmDryRunOperations } from '../operations/helm-dryrun.ts';
 import { createHelmDryRunRunner } from '../adapters/helm-dryrun-cli.ts';
-import { createHelmPackageOperations } from '../operations/helm-package.ts';
 import { createHelmPackageRunner } from '../adapters/helm-package-cli.ts';
-import { createHelmDepUpOperations } from '../operations/helm-depup.ts';
 import { createHelmDepUpRunner } from '../adapters/helm-depup-cli.ts';
-import { createHelmCreateOperations } from '../operations/helm-create.ts';
 import { createHelmCreateRunner } from '../adapters/helm-create-cli.ts';
-import { createHelmFetchOperations } from '../operations/helm-fetch.ts';
 import { createHelmFetchRunner } from '../adapters/helm-fetch-cli.ts';
 import { createHelmRequirementReader } from '../queries/helm-requirement-reader.ts';
-import { createHelmConvertOperations } from '../operations/helm-convert.ts';
 import { createHelmTemplateWriteRunner } from '../adapters/helm-template-write.ts';
 import { createHelmParameteriseReader } from '../queries/helm-parameterise-reader.ts';
 import { readHelmRepositoryFile } from '../adapters/helm-repository-file.ts';

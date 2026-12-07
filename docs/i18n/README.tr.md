@@ -29,7 +29,7 @@ OpenChamber için bir Kubernetes eklentisi. Proje çalışma alanınızdan ayrı
 
 Yerel derleme veya JavaScript bağımlılıklarını kurma gerekmez. Depo özel olduğu sürece OpenChamber Server’ın depoyu HTTPS üzerinden okuyabilen Git kimlik bilgilerine önceden sahip olması gerekir. Tarayıcıda GitHub hesabınıza giriş yapmanız bu bilgileri sunucuya sağlamaz.
 
-[Docker’da doğrulanan aday sürüm](../status.md) elle kurulum için önceden derlenmiş bir ZIP de sunar. Git URL’siyle kurulum henüz doğrulanmadı.
+[Docker’da doğrulanan aday sürüm](https://github.com/hlhr202/Openchamber-Kubernetes/releases) elle kurulum için önceden derlenmiş bir ZIP de sunar. Git URL’siyle kurulum henüz doğrulanmadı.
 
 ## Ön koşullar
 
@@ -61,4 +61,4 @@ Bu açıklama yalnızca eklenti için geçerlidir; OpenChamber, Kubernetes veya 
 
 [MIT](../../LICENSE). Paketle gelen bağımlılıklar kendi lisanslarını korur. Önceden derlenmiş paketteki `THIRD_PARTY_NOTICES.txt` dosyasına bakın.
 
-[Proje belgeleri](../README.md) · [Ürün kapsamı](../product.md) · [Geliştirme](../development.md)
+[Proje belgeleri](../README.md) · [Ürün kapsamı](../architecture.md) · [Geliştirme](../development.md)

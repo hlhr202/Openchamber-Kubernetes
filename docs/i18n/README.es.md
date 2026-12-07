@@ -29,7 +29,7 @@ Una vez publicados los archivos precompilados de la extensión en la rama predet
 
 No necesitas compilar localmente ni instalar dependencias de JavaScript. Mientras el repositorio sea privado, OpenChamber Server debe contar con credenciales de Git que permitan leerlo por HTTPS. Iniciar sesión en GitHub desde el navegador no proporciona esas credenciales al servidor.
 
-La [versión candidata verificada en Docker](../status.md) también ofrece un ZIP precompilado para la instalación manual. La instalación mediante URL de Git aún no se ha verificado.
+La [versión candidata verificada en Docker](https://github.com/hlhr202/Openchamber-Kubernetes/releases) también ofrece un ZIP precompilado para la instalación manual. La instalación mediante URL de Git aún no se ha verificado.
 
 ## Requisitos previos
 
@@ -61,4 +61,4 @@ Esta declaración se aplica a la extensión, no a OpenChamber, Kubernetes ni a l
 
 [MIT](../../LICENSE). Las dependencias incluidas conservan sus respectivas licencias; consulta `THIRD_PARTY_NOTICES.txt` en el paquete precompilado.
 
-[Documentación del proyecto](../README.md) · [Alcance del producto](../product.md) · [Desarrollo](../development.md)
+[Documentación del proyecto](../README.md) · [Alcance del producto](../architecture.md) · [Desarrollo](../development.md)

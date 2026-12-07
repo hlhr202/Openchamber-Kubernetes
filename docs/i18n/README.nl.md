@@ -29,7 +29,7 @@ Zodra de voorgebouwde extensiebestanden in de standaardbranch van de repository 
 
 Lokaal bouwen of JavaScript-afhankelijkheden installeren is niet nodig. Zolang de repository privé is, moet OpenChamber Server al beschikken over Git-inloggegevens waarmee de repository via HTTPS kan worden gelezen. Aanmelden bij GitHub in je browser geeft de server die inloggegevens niet.
 
-De [in Docker geverifieerde kandidaatversie](../status.md) biedt ook een voorgebouwd ZIP-bestand voor handmatige installatie. Installatie via een Git-URL is nog niet geverifieerd.
+De [in Docker geverifieerde kandidaatversie](https://github.com/hlhr202/Openchamber-Kubernetes/releases) biedt ook een voorgebouwd ZIP-bestand voor handmatige installatie. Installatie via een Git-URL is nog niet geverifieerd.
 
 ## Vereisten
 
@@ -61,4 +61,4 @@ Deze verklaring geldt voor de extensie, niet voor OpenChamber, Kubernetes of de 
 
 [MIT](../../LICENSE). Meegeleverde afhankelijkheden behouden hun eigen licenties. Zie `THIRD_PARTY_NOTICES.txt` in het voorgebouwde pakket.
 
-[Projectdocumentatie](../README.md) · [Reikwijdte](../product.md) · [Ontwikkeling](../development.md)
+[Projectdocumentatie](../README.md) · [Reikwijdte](../architecture.md) · [Ontwikkeling](../development.md)

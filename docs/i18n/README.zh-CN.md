@@ -29,7 +29,7 @@
 
 无需在本地构建或安装 JavaScript 依赖。仓库为私有时，运行 OpenChamber Server 的环境必须已经具备通过 HTTPS 读取仓库的 Git 凭据。在浏览器里登录 GitHub 不会把凭据提供给服务器。
 
-[通过 Docker 验证的候选版本](../status.md)也提供可手动安装的预构建 ZIP。通过 Git URL 安装尚未验证。
+[通过 Docker 验证的候选版本](https://github.com/hlhr202/Openchamber-Kubernetes/releases)也提供可手动安装的预构建 ZIP。通过 Git URL 安装尚未验证。
 
 ## 前置条件
 
@@ -61,4 +61,4 @@
 
 [MIT](../../LICENSE)。随包分发的依赖保留各自的许可证，详见预构建包中的 `THIRD_PARTY_NOTICES.txt`。
 
-[项目文档](../README.md) · [产品范围](../product.md) · [开发文档](../development.md)
+[项目文档](../README.md) · [产品范围](../architecture.md) · [开发文档](../development.md)

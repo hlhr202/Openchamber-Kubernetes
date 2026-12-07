@@ -29,7 +29,7 @@ Sobald die vorgefertigten Erweiterungsdateien im Standardbranch des Repositorys 
 
 Du musst weder lokal kompilieren noch JavaScript-Abhängigkeiten installieren. Solange das Repository privat ist, benötigt OpenChamber Server bereits Git-Zugangsdaten mit Leserecht über HTTPS. Eine Anmeldung bei GitHub im Browser stellt dem Server diese Zugangsdaten nicht zur Verfügung.
 
-Der [in Docker geprüfte Release-Kandidat](../status.md) ist auch als vorgefertigte ZIP-Datei zur manuellen Installation verfügbar. Die Installation über eine Git-URL wurde noch nicht geprüft.
+Der [in Docker geprüfte Release-Kandidat](https://github.com/hlhr202/Openchamber-Kubernetes/releases) ist auch als vorgefertigte ZIP-Datei zur manuellen Installation verfügbar. Die Installation über eine Git-URL wurde noch nicht geprüft.
 
 ## Voraussetzungen
 
@@ -61,4 +61,4 @@ Diese Erklärung gilt für die Erweiterung, nicht für OpenChamber, Kubernetes o
 
 [MIT](../../LICENSE). Mitgelieferte Abhängigkeiten behalten ihre jeweiligen Lizenzen; siehe `THIRD_PARTY_NOTICES.txt` im vorgefertigten Paket.
 
-[Projektdokumentation](../README.md) · [Funktionsumfang](../product.md) · [Entwicklung](../development.md)
+[Projektdokumentation](../README.md) · [Funktionsumfang](../architecture.md) · [Entwicklung](../development.md)

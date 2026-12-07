@@ -525,8 +525,13 @@ export function mountPanel(document: Document): () => void {
         void bridge?.useContext(node.label).finally(() => {
           directContextSwitch = false;
           if (contextSwitchStatus.dataset.phase === 'switching') {
-            contextSwitchStatus.dataset.phase = 'error';
-            contextSwitchStatus.textContent = zh ? '切换未完成，请刷新配置后重试。' : 'Switch not completed. Refresh configuration before trying again.';
+            if (state.phase === 'ready' && state.config?.currentContext === node.label) {
+              contextSwitchStatus.dataset.phase = 'succeeded';
+              contextSwitchStatus.hidden = true;
+            } else {
+              contextSwitchStatus.dataset.phase = 'error';
+              contextSwitchStatus.textContent = zh ? '切换未完成，请刷新配置后重试。' : 'Switch not completed. Refresh configuration before trying again.';
+            }
           }
         });
         return;
@@ -864,7 +869,10 @@ export function mountPanel(document: Document): () => void {
     clustersSection.setAttribute('aria-label', clustersTitle.textContent);
     const currentCtx = state.config?.currentContext;
     const currentNs = state.config?.currentContextInfo?.namespace;
-    if (state.phase === 'ready' && contextSwitchStatus.dataset.phase === 'succeeded' && currentCtx === contextSwitchStatus.dataset.context) contextSwitchStatus.hidden = true;
+    if (state.phase === 'ready' && (contextSwitchStatus.dataset.phase === 'succeeded' || contextSwitchStatus.dataset.phase === 'switching') && currentCtx === contextSwitchStatus.dataset.context) {
+      contextSwitchStatus.dataset.phase = 'succeeded';
+      contextSwitchStatus.hidden = true;
+    }
     if (state.phase === 'ready' && state.config?.status === 'ready' && currentCtx) {
       contextPill.hidden = false;
       contextPill.textContent = currentNs ? `${currentCtx} / ${currentNs}` : currentCtx;

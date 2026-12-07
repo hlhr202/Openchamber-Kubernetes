@@ -29,7 +29,7 @@ Depois que os arquivos pré-compilados da extensão forem publicados no branch p
 
 Não é preciso compilar localmente nem instalar dependências de JavaScript. Enquanto o repositório for privado, o OpenChamber Server precisa já ter credenciais do Git com acesso de leitura via HTTPS. Entrar no GitHub pelo navegador não fornece essas credenciais ao servidor.
 
-A [versão candidata verificada no Docker](../status.md) também oferece um ZIP pré-compilado para instalação manual. A instalação pela URL do Git ainda não foi verificada.
+A [versão candidata verificada no Docker](https://github.com/hlhr202/Openchamber-Kubernetes/releases) também oferece um ZIP pré-compilado para instalação manual. A instalação pela URL do Git ainda não foi verificada.
 
 ## Pré-requisitos
 
@@ -61,4 +61,4 @@ Esta declaração se aplica à extensão, não ao OpenChamber, ao Kubernetes ou 
 
 [MIT](../../LICENSE). As dependências incluídas mantêm suas respectivas licenças. Consulte `THIRD_PARTY_NOTICES.txt` no pacote pré-compilado.
 
-[Documentação do projeto](../README.md) · [Escopo do produto](../product.md) · [Desenvolvimento](../development.md)
+[Documentação do projeto](../README.md) · [Escopo do produto](../architecture.md) · [Desenvolvimento](../development.md)

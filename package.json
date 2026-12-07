@@ -1,6 +1,6 @@
 {
   "name": "openchamber-kubernetes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Kubernetes integration for the official OpenChamber 2.5.1 host.",
   "license": "MIT",
@@ -8,16 +8,14 @@
   "engines": { "node": "24.x" },
   "packageManager": "pnpm@12.15.0",
   "scripts": {
-    "build": "node scripts/in-container.ts build",
-    "build:development": "node scripts/in-container.ts build:development",
-    "bench:build": "node scripts/in-container.ts bench:build",
-    "check:static": "node scripts/in-container.ts check:static",
-    "check:foundation": "node scripts/in-container.ts check:foundation",
-    "typecheck": "node scripts/in-container.ts typecheck",
-    "lint": "node scripts/in-container.ts lint",
-    "test:readonly": "node scripts/in-container.ts test:readonly",
-    "check:baseline": "node scripts/in-container.ts check:baseline",
-    "audit:packages": "node scripts/audit-public-packages.ts"
+    "build": "node scripts/build.ts",
+    "build:dev": "node scripts/build.ts --dev",
+    "package": "node scripts/package-zip.ts",
+    "typecheck": "node scripts/typecheck.ts",
+    "lint": "oxlint --deny-warnings src scripts tests",
+    "test": "docker compose run --rm --no-deps --pull never test",
+    "test:prepare": "docker compose --profile prepare run --rm prepare",
+    "check": "pnpm run typecheck && pnpm run lint && pnpm test && pnpm run build"
   },
   "dependencies": {
     "@openchamber/sdk": "2.5.1",

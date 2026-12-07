@@ -1,6 +1,6 @@
 import { mountButton } from '@openchamber/sdk/ui';
 import { phaseLabel } from './presentation.ts';
-import type { HelmParameteriseState } from '../host/helm-parameterise-client.ts';
+import type { HelmParameteriseState } from '../host/helm-clients.ts';
 import type { mountHostBridge } from '../host/bridge.ts';
 export function mountHelmParameteriseView(document: Document, container: HTMLElement, bridge: () => ReturnType<typeof mountHostBridge> | undefined, locale: () => string) {
   const section = document.createElement('section'), note = document.createElement('p'), form = document.createElement('div'), actions = document.createElement('div'), templateOutput = document.createElement('pre'), entryOutput = document.createElement('pre'), status = document.createElement('p');

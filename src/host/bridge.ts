@@ -98,34 +98,19 @@ import { FileDeleteClient } from './file-delete-client.ts';
 import type { FileDeleteState } from './file-delete-client.ts';
 import { HelmVersionClient } from './helm-version-client.ts';
 import type { HelmVersionState } from './helm-version-client.ts';
-import { HelmRefreshClient } from './helm-refresh-client.ts';
-import type { HelmRefreshState } from './helm-refresh-client.ts';
-import { HelmInspectClient } from './helm-inspect-client.ts';
-import type { HelmInspectState } from './helm-inspect-client.ts';
-import { HelmValuesClient } from './helm-values-client.ts';
-import type { HelmValuesState } from './helm-values-client.ts';
-import { HelmDependenciesClient } from './helm-dependencies-client.ts';
-import type { HelmDependenciesState } from './helm-dependencies-client.ts';
-import { HelmLintClient } from './helm-lint-client.ts';
-import type { HelmLintState } from './helm-lint-client.ts';
-import { HelmTemplateClient } from './helm-template-client.ts';
-import type { HelmTemplateState } from './helm-template-client.ts';
-import { HelmDryRunClient } from './helm-dryrun-client.ts';
-import type { HelmDryRunState } from './helm-dryrun-client.ts';
-import { HelmPackageClient } from './helm-package-client.ts';
-import type { HelmPackageState } from './helm-package-client.ts';
-import { HelmDepUpClient } from './helm-depup-client.ts';
-import type { HelmDepUpState } from './helm-depup-client.ts';
-import { HelmCreateClient } from './helm-create-client.ts';
-import type { HelmCreateState } from './helm-create-client.ts';
-import { HelmFetchClient } from './helm-fetch-client.ts';
-import type { HelmFetchState } from './helm-fetch-client.ts';
-import { HelmRequirementClient } from './helm-requirement-client.ts';
-import type { HelmRequirementState } from './helm-requirement-client.ts';
-import { HelmConvertClient } from './helm-convert-client.ts';
-import type { HelmConvertState } from './helm-convert-client.ts';
-import { HelmParameteriseClient } from './helm-parameterise-client.ts';
-import type { HelmParameteriseState } from './helm-parameterise-client.ts';import type { DocumentReference } from '../shared/document-protocol.ts';
+import {
+  HelmRefreshClient, HelmInspectClient, HelmValuesClient, HelmDependenciesClient,
+  HelmLintClient, HelmTemplateClient, HelmDryRunClient, HelmPackageClient,
+  HelmDepUpClient, HelmCreateClient, HelmFetchClient, HelmRequirementClient,
+  HelmConvertClient, HelmParameteriseClient,
+} from './helm-clients.ts';
+import type {
+  HelmRefreshState, HelmInspectState, HelmValuesState, HelmDependenciesState,
+  HelmLintState, HelmTemplateState, HelmDryRunState, HelmPackageState,
+  HelmDepUpState, HelmCreateState, HelmFetchState, HelmRequirementState,
+  HelmConvertState, HelmParameteriseState,
+} from './helm-clients.ts';
+import type { DocumentReference } from '../shared/document-protocol.ts';
 import { ManifestApplyClient } from './manifest-apply-client.ts';
 import type { ManifestApplyState, ApplySnapshot } from './manifest-apply-client.ts';
 import { ApplyFileClient } from './apply-file-client.ts';
@@ -240,7 +225,7 @@ export function createProjectRuntime(host: ProjectRuntimeHost, show: (state: Con
   const sourcePicker = new SourcePickerClient(request => host.serviceRequest(request), showSourcePicker);
   const contextChoices = new ContextChoiceClient(request => host.serviceRequest(request), showContextChoices);
   let current: ConfigurationState | undefined, projectRevision = 0;
-  let namespaceSwitchBusy = false, namespaceReload = false;
+  let namespaceSwitchBusy = false, namespaceReload = false, contextReload = false;
   const viewId = host.workspaceId;
   const client = new ConfigurationClient(request => host.serviceRequest(request), state => {
     if (state.phase === 'ready' && state.config) helmRepositories.observeGeneration(state.config.serviceGeneration);
@@ -252,7 +237,7 @@ export function createProjectRuntime(host: ProjectRuntimeHost, show: (state: Con
     if (state.phase !== 'ready') contextChoices.reset();
     if (state.phase !== 'ready') sessionTargets.reset();
     podSession.availability(state.phase === 'ready');
-    if (state.phase !== 'ready') { contextDeletes.reset(); contexts.reset(); }
+    if (state.phase !== 'ready') { contextDeletes.reset(); if (!contextReload) contexts.reset(); }
     if (state.phase !== 'ready') namespaceDeletes.reset();
     if (state.phase !== 'ready' && !namespaceReload) {
       namespaces.reset();
@@ -847,7 +832,10 @@ export function createProjectRuntime(host: ProjectRuntimeHost, show: (state: Con
       const outcome = await contexts.switchTo({ serviceGeneration: config.serviceGeneration, projectId: `${viewId}:${revision}`, configIdentity: config.configIdentity }, selection, context);
       if (bridgeDisposed || revision !== projectRevision || JSON.stringify(client.selection) !== JSON.stringify(selection)
         || current?.config?.serviceGeneration !== config.serviceGeneration || current.config.configIdentity !== config.configIdentity) return;
-      if (outcome?.phase === 'succeeded') await client.reload(); // Only confirmed disk success drives the new tree.
+      if (outcome?.phase === 'succeeded') {
+        contextReload = true;
+        try { await client.reload(); } finally { contextReload = false; }
+      }
     },
     submitContext: () => contexts.submit(), closeContext: () => contexts.reset(), readContextOutcomes: (older = false) => contexts.outcomes(older),
     prepareContextDelete: (context: string) => {

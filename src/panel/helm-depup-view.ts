@@ -1,6 +1,6 @@
 import { mountButton } from '@openchamber/sdk/ui';
 import { phaseLabel } from './presentation.ts';
-import type { HelmDepUpState } from '../host/helm-depup-client.ts';
+import type { HelmDepUpState } from '../host/helm-clients.ts';
 import type { mountHostBridge } from '../host/bridge.ts';
 export function mountHelmDepUpView(document: Document, container: HTMLElement, bridge: () => ReturnType<typeof mountHostBridge> | undefined, locale: () => string) {
   const section = document.createElement('section'), note = document.createElement('p'), form = document.createElement('div'), actions = document.createElement('div'), output = document.createElement('pre'), status = document.createElement('p');

@@ -29,7 +29,7 @@ Once the prebuilt extension files are published to the repository's default bran
 
 No local build or JavaScript dependency installation is required. While the repository is private, the OpenChamber server must already have Git credentials that can read it over HTTPS. Signing in to GitHub in your browser does not provide those credentials to the server.
 
-The [Docker-verified candidate](docs/status.md) also has a prebuilt ZIP for manual installation. Git URL installation has not yet been verified.
+Prebuilt ZIP archives for manual installation are also attached to [GitHub Releases](https://github.com/hlhr202/Openchamber-Kubernetes/releases).
 
 ## Prerequisites
 
@@ -61,4 +61,4 @@ This statement covers the extension, not OpenChamber, Kubernetes, or external to
 
 [MIT](LICENSE). Bundled dependencies retain their respective licenses; see `THIRD_PARTY_NOTICES.txt` in the prebuilt package.
 
-[Project documentation](docs/README.md) · [Product scope](docs/product.md) · [Development](docs/development.md)
+[Project documentation](docs/README.md) · [Architecture](docs/architecture.md) · [Development](docs/development.md)

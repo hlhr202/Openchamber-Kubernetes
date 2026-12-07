@@ -29,7 +29,7 @@ OpenChamber용 Kubernetes 확장입니다. 프로젝트 작업 공간에서 클�
 
 로컬 빌드나 JavaScript 의존성 설치는 필요하지 않습니다. 저장소가 비공개인 동안에는 OpenChamber Server에 HTTPS로 읽을 수 있는 Git 자격 증명이 이미 설정되어 있어야 합니다. 브라우저에서 GitHub에 로그인해도 해당 자격 증명이 서버에 전달되지 않습니다.
 
-[Docker에서 검증한 후보 빌드](../status.md)는 수동 설치용 ZIP으로도 제공됩니다. Git URL을 통한 설치는 아직 검증되지 않았습니다.
+[Docker에서 검증한 후보 빌드](https://github.com/hlhr202/Openchamber-Kubernetes/releases)는 수동 설치용 ZIP으로도 제공됩니다. Git URL을 통한 설치는 아직 검증되지 않았습니다.
 
 ## 사전 요구 사항
 
@@ -61,4 +61,4 @@ OpenChamber용 Kubernetes 확장입니다. 프로젝트 작업 공간에서 클�
 
 [MIT](../../LICENSE). 포함된 의존성에는 각자의 라이선스가 적용됩니다. 미리 빌드된 패키지의 `THIRD_PARTY_NOTICES.txt`를 참고하세요.
 
-[프로젝트 문서](../README.md) · [제품 범위](../product.md) · [개발](../development.md)
+[프로젝트 문서](../README.md) · [제품 범위](../architecture.md) · [개발](../development.md)

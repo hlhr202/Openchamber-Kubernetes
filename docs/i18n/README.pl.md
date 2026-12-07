@@ -29,7 +29,7 @@ Po opublikowaniu gotowych plików rozszerzenia w domyślnej gałęzi repozytoriu
 
 Nie trzeba niczego kompilować lokalnie ani instalować zależności JavaScript. Dopóki repozytorium jest prywatne, OpenChamber Server musi już dysponować danymi uwierzytelniającymi Git pozwalającymi na jego odczyt przez HTTPS. Zalogowanie się do GitHuba w przeglądarce nie udostępnia tych danych serwerowi.
 
-Dla [wersji kandydującej zweryfikowanej w Dockerze](../status.md) dostępne jest także gotowe archiwum ZIP do ręcznej instalacji. Instalacja z adresu Git nie została jeszcze zweryfikowana.
+Dla [wersji kandydującej zweryfikowanej w Dockerze](https://github.com/hlhr202/Openchamber-Kubernetes/releases) dostępne jest także gotowe archiwum ZIP do ręcznej instalacji. Instalacja z adresu Git nie została jeszcze zweryfikowana.
 
 ## Wymagania
 
@@ -61,4 +61,4 @@ To oświadczenie dotyczy rozszerzenia, a nie OpenChamber, Kubernetes ani używan
 
 [MIT](../../LICENSE). Dołączone zależności zachowują swoje licencje. Zobacz `THIRD_PARTY_NOTICES.txt` w gotowym pakiecie.
 
-[Dokumentacja projektu](../README.md) · [Zakres produktu](../product.md) · [Informacje dla programistów](../development.md)
+[Dokumentacja projektu](../README.md) · [Zakres produktu](../architecture.md) · [Informacje dla programistów](../development.md)

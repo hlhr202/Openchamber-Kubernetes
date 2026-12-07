@@ -29,7 +29,7 @@
 
 不需要在本機建置或安裝 JavaScript 相依套件。如果存放庫為私人存放庫，OpenChamber Server 必須已具備透過 HTTPS 讀取它的 Git 憑證。在瀏覽器登入 GitHub 不會把憑證提供給伺服器。
 
-[通過 Docker 驗證的候選版本](../status.md)也提供可手動安裝的預先建置 ZIP。透過 Git URL 安裝尚未驗證。
+[通過 Docker 驗證的候選版本](https://github.com/hlhr202/Openchamber-Kubernetes/releases)也提供可手動安裝的預先建置 ZIP。透過 Git URL 安裝尚未驗證。
 
 ## 先決條件
 
@@ -61,4 +61,4 @@
 
 [MIT](../../LICENSE)。隨附的相依套件保有各自的授權，請見預先建置套件中的 `THIRD_PARTY_NOTICES.txt`。
 
-[專案文件](../README.md) · [產品範圍](../product.md) · [開發文件](../development.md)
+[專案文件](../README.md) · [產品範圍](../architecture.md) · [開發文件](../development.md)

@@ -1,6 +1,6 @@
 import { mountButton } from '@openchamber/sdk/ui';
 import { phaseLabel } from './presentation.ts';
-import type { HelmRefreshState } from '../host/helm-refresh-client.ts';
+import type { HelmRefreshState } from '../host/helm-clients.ts';
 import type { mountHostBridge } from '../host/bridge.ts';
 export function mountHelmRefreshView(document: Document, container: HTMLElement, bridge: () => ReturnType<typeof mountHostBridge> | undefined, locale: () => string) {
   const section = document.createElement('section'), note = document.createElement('p'), actions = document.createElement('div'), status = document.createElement('p');

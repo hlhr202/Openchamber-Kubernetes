@@ -29,7 +29,7 @@ OpenChamber 向けの Kubernetes 拡張機能です。プロジェクトのワ�
 
 ローカルでのビルドや JavaScript 依存パッケージのインストールは不要です。リポジトリが非公開の場合、OpenChamber Server に HTTPS 経由で読み取れる Git の認証情報が設定済みである必要があります。ブラウザーから GitHub にログインしても、認証情報はサーバーに渡りません。
 
-[Docker で検証済みの候補ビルド](../status.md)には、手動インストール用のビルド済み ZIP もあります。Git URL からのインストールはまだ検証されていません。
+[Docker で検証済みの候補ビルド](https://github.com/hlhr202/Openchamber-Kubernetes/releases)には、手動インストール用のビルド済み ZIP もあります。Git URL からのインストールはまだ検証されていません。
 
 ## 前提条件
 
@@ -61,4 +61,4 @@ OpenChamber 向けの Kubernetes 拡張機能です。プロジェクトのワ�
 
 [MIT](../../LICENSE)。同梱する依存パッケージにはそれぞれのライセンスが適用されます。ビルド済みパッケージ内の `THIRD_PARTY_NOTICES.txt` を参照してください。
 
-[プロジェクト文書](../README.md) · [製品の対象範囲](../product.md) · [開発](../development.md)
+[プロジェクト文書](../README.md) · [製品の対象範囲](../architecture.md) · [開発](../development.md)
